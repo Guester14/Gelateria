@@ -1,0 +1,573 @@
+/* Reset e variáveis */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --creme: #FDFBD4;
+    --bordo: #3EB489;
+    --dourado: #FF6B6B;
+    --verde: #3EB489;
+    --texto: #333;
+    --sombra: rgba(0,0,0,0.1);
+    --bordo-claro: #98FF98;
+    --bordo-escuro: #3EB489;
+    --creme-escuro: #F5F5DC;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--texto);
+    background-color: var(--creme);
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+
+/* Hero Section */
+.hero {
+    background: linear-gradient(135deg, #98FF98, #3EB489);
+    color: var(--creme);
+    padding: 8rem 0 4rem 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    margin-top: 70px;
+    opacity: 1 !important; /* Força opacidade total para evitar fade */
+    transition: none !important; /* Remove qualquer transição que possa causar fade */
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url();
+    z-index: -1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hero h2 {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 2.5rem;
+    opacity: 0.9;
+}
+
+.btn {
+    display: inline-block;
+    background: #3EB489;
+    color: var(--bordo);
+    padding: 1rem 2.5rem;
+    border: none;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    background: #3EB489;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px #3EB489;
+}
+
+/* Sections */
+.section {
+    padding: 4rem 0;
+    position: relative;
+    z-index: 2;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 3rem;
+    color: var(--bordo);
+    font-size: 2.2rem;
+    font-weight: 300;
+}
+
+/* Produtos Grid - COM ESPAÇO PARA IMAGENS */
+.produtos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+    position: relative;
+    z-index: 3;
+}
+
+.produto-card {
+    /* ...existing code... */
+    position: relative; /* adiciona contexto para posicionamento absoluto do título */
+    overflow: hidden;   /* garante que nada vaze para fora do card */
+}
+
+/* garante que a imagem preencha o container sem estourar o layout */
+.produto-imagem img {
+    display: block;
+    width: 95%;
+    height: 100%;
+    object-fit: cover; /* corta a imagem para preencher mantendo proporção */
+}
+
+/* coloca o título sobre a imagem */
+.produto-info {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 95%;
+    padding: 1rem;
+    z-index: 3;
+    text-align: center;
+    background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.45) 100%); /* sombra para legibilidade */
+    color: var(--creme);
+}
+
+/* ajuste visual do h3 quando sobreposto */
+.produto-info h3 {
+    margin: 0;
+    color: #FDFBD4;
+    font-size: 1.2rem;
+    font-weight: 600;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.6);
+}
+
+/* Filtros */
+.filtros-container {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+}
+
+.btn-filtro {
+    background: #FDFBD4;
+    color: #3EB489;
+    border: 2px solid #98FF98;
+    padding: 0.8rem 1.5rem;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.btn-filtro:hover,
+.btn-filtro.active {
+    background: #3EB489;
+    color: #FDFBD4;
+    transform: translateY(-2px);
+}
+
+/* Botão de Detalhes */
+.btn-detalhes {
+    background: #3EB489;
+    color: var(--creme);
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 600;
+    margin-top: 1rem;
+    transition: all 0.3s ease;
+    width: 100%;
+}
+
+.btn-detalhes:hover {
+    background: #FF6B6B;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(212, 175, 55, 0.4);
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.8);
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    background: var(--creme);
+    margin: 2% auto;
+    padding: 0;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 800px;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    animation: modalAparecer 0.3s ease;
+}
+
+@keyframes modalAparecer {
+    from {
+        opacity: 0;
+        transform: scale(0.8) translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.fechar-modal {
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    font-size: 2rem;
+    color: var(--bordo);
+    cursor: pointer;
+    z-index: 10;
+    background: var(--creme);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.fechar-modal:hover {
+    background: var(--bordo);
+    color: var(--creme);
+    transform: rotate(90deg);
+}
+
+.modal-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+}
+
+.modal-imagem {
+    background: linear-gradient(135deg, var(--bordo), var(--bordo-claro));
+    border-radius: 20px 0 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 500px;
+    position: relative;
+    overflow: hidden;
+}
+
+.modal-imagem img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+}
+
+.modal-placeholder {
+    font-size: 8rem;
+    color: var(--creme);
+    opacity: 0.7;
+}
+
+.modal-info {
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.modal-info h2 {
+    color: var(--bordo);
+    margin-bottom: 1rem;
+    font-size: 2.2rem;
+}
+
+.modal-descricao {
+    color: var(--texto);
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+}
+
+.modal-preco {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: var(--bordo);
+    margin-bottom: 2rem;
+}
+
+.receita-container {
+    background: var(--creme-escuro);
+    padding: 1.5rem;
+    border-radius: 15px;
+    border-left: 4px solid var(--dourado);
+    margin-bottom: 2rem;
+}
+
+.receita-container h3 {
+    color: var(--bordo);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.receita-container p {
+    line-height: 1.6;
+    margin-bottom: 0.5rem;
+}
+
+.btn-fechar {
+    background: var(--bordo);
+    color: var(--creme);
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.btn-fechar:hover {
+    background: var(--bordo-escuro);
+    transform: translateY(-2px);
+}
+
+/* Responsividade do Modal */
+@media (max-width: 768px) {
+    .modal-body {
+        grid-template-columns: 1fr;
+    }
+    
+    .modal-imagem {
+        border-radius: 20px 20px 0 0;
+        min-height: 300px;
+    }
+    
+    .modal-info {
+        padding: 2rem;
+    }
+    
+    .modal-content {
+        width: 95%;
+        margin: 5% auto;
+    }
+}
+
+/* Formulário */
+.form-container {
+    max-width: 600px;
+    margin: 0 auto;
+    background: var(--creme);
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px var(--sombra);
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: var(--bordo);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--bordo-claro);
+}
+
+.form-group textarea {
+    height: 120px;
+    resize: vertical;
+}
+
+/* Mapa */
+.mapa-container {
+    margin-top: 2rem;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px var(--sombra);
+}
+
+.mapa {
+    height: 300px;
+    background: var(--creme-escuro);
+}
+
+/* Footer */
+footer {
+    background: #3EB489;
+    color: var(--creme);
+    padding: 2rem 0;
+    text-align: center;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    text-align: center; /* centraliza textos nas colunas */
+    justify-items: center; /* centraliza itens dentro do grid */
+    margin-bottom: 2rem;
+}
+
+.footer-info {
+    text-align: center; /* garante centralização específica */
+}
+
+.footer-info p {
+    margin: 0.25rem 0;
+}
+/* Acessibilidade */
+.skip-link {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background: var(--dourado);
+    color: var(--bordo);
+    padding: 8px;
+    z-index: 1000;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.skip-link:focus {
+    top: 0;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .header-content {
+        flex-direction: column;
+        gap: 0.5rem;
+        padding: 0.5rem 0;
+        height: auto;
+    }
+    
+    header {
+        height: auto;
+    }
+    
+    .logo-area {
+        gap: 0.5rem;
+        height: auto;
+    }
+    
+    .logo-placeholder {
+        width: 100px;
+        height: 35px;
+    }
+    
+    .logo-text {
+        font-size: 1.1rem;
+    }
+    
+    .nav-left {
+        gap: 0.8rem;
+        margin-left: 0;
+    }
+    
+    .nav-left li a {
+        padding: 0.6rem 0.8rem;
+        font-size: 0.9rem;
+    }
+    
+    .hero {
+        padding: 6rem 0 3rem 0;
+        margin-top: auto;
+    }
+    
+    .hero h2 {
+        font-size: 2rem;
+    }
+    
+    .produtos-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        width: 95%;
+    }
+    
+    .header-content {
+        height: auto;
+        padding: 0.3rem 0;
+    }
+    
+    .logo-text {
+        display: none; /* Esconde o texto em telas muito pequenas */
+    }
+    
+    .logo-placeholder {
+        width: 80px;
+        height: 30px;
+    }
+    
+    .nav-left {
+        flex-direction: column;
+        gap: 0.5rem;
+        width: 100%;
+    }
+    
+    .nav-left li a {
+        padding: 0.5rem;
+        width: 100%;
+        text-align: center;
+    }
+    
+    header {
+        height: auto;
+    }
+    
+    .hero {
+        margin-top: 0;
+        padding: 4rem 0 2rem 0;
+    }
+    
+    .hero h2 {
+        font-size: 1.8rem;
+    }
+}
